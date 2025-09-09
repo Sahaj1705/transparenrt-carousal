@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kochi Metro Rail Management System - Government Dashboard</title>
+    <meta name="description" content="Official Kochi Metro Rail Management System - Comprehensive dashboard for operations, monitoring, and administration of metro rail services">
+    <meta name="keywords" content="Kochi Metro, Rail Management, Transportation, Government, Operations, Dashboard">
+    <meta name="author" content="Kochi Metro Rail Limited">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚇</text></svg>">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://images.pexels.com/photos/378570/pexels-photo-378570.jpeg" as="image">
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header Section -->
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header-container">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <a href="#" class="logo" aria-label="Kochi Metro Rail Management System Home">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23ff9933'/><text x='50' y='65' text-anchor='middle' font-size='40' fill='white'>🚇</text></svg>" 
+                             alt="National Emblem" class="national-emblem">
+                        <div class="logo-text">
+                            <span class="main-title">Kochi Metro</span>
+                            <span class="subtitle">Rail Management System</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Header Controls -->
+                <div class="header-controls">
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle Theme">
+                        <i class="fas fa-moon theme-icon" id="theme-icon"></i>
+                    </button>
+
+                    <!-- Notifications -->
+                    <div class="notification-container">
+                        <button class="notification-btn" id="notification-btn" aria-label="View notifications" title="Notifications">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notification-badge">4</span>
+                        </button>
+                        <div class="notification-dropdown" id="notification-dropdown">
+                            <div class="notification-header">
+                                <h3>Recent Notifications</h3>
+                            </div>
+                            <div class="notification-list">
+                                <div class="notification-item">
+                                    <i class="fas fa-exclamation-triangle text-warning"></i>
+                                    <div class="notification-content">
+                                        <p>Train KM-101 delayed by 5 minutes</p>
+                                        <span class="notification-time">2 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <i class="fas fa-tools text-info"></i>
+                                    <div class="notification-content">
+                                        <p>Scheduled maintenance at Aluva Station</p>
+                                        <span class="notification-time">15 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                    <div class="notification-content">
+                                        <p>All systems operational</p>
+                                        <span class="notification-time">1 hour ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Profile -->
+                    <div class="profile-container">
+                        <button class="profile-btn" id="profile-btn" aria-label="User profile menu" title="Profile Menu">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Admin</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="profile-dropdown" id="profile-dropdown">
+                            <div class="profile-header">
+                                <i class="fas fa-user-circle profile-avatar"></i>
+                                <div class="profile-info">
+                                    <span class="profile-name">System Administrator</span>
+                                    <span class="profile-role">Operations Manager</span>
+                                </div>
+                            </div>
+                            <hr class="profile-divider">
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-user"></i>
+                                Profile Settings
+                            </a>
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-cog"></i>
+                                System Preferences
+                            </a>
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-shield-alt"></i>
+                                Security Settings
+                            </a>
+                            <hr class="profile-divider">
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Button -->
+                    <a href="#" class="emergency-btn" title="Emergency Protocols">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Emergency</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Navigation -->
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link active" data-tab="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link dropdown-toggle" data-tab="operations" aria-expanded="false">
+                            <i class="fas fa-cogs"></i>
+                            Operations
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </button>
+                        <ul class="nav-dropdown">
+                            <li><a href="#train-operations" class="nav-dropdown-item" data-tab="train-operations">Train Operations</a></li>
+                            <li><a href="#schedule-management" class="nav-dropdown-item" data-tab="schedule-management">Schedule Management</a></li>
+                            <li><a href="#maintenance" class="nav-dropdown-item" data-tab="maintenance">Maintenance</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link dropdown-toggle" data-tab="management" aria-expanded="false">
+                            <i class="fas fa-users"></i>
+                            Management
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </button>
+                        <ul class="nav-dropdown">
+                            <li><a href="#staff-management" class="nav-dropdown-item" data-tab="staff-management">Staff Management</a></li>
+                            <li><a href="#verification" class="nav-dropdown-item" data-tab="verification">Verification</a></li>
+                            <li><a href="#reports" class="nav-dropdown-item" data-tab="reports">Reports</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#live-map" class="nav-link" data-tab="live-map">
+                            <i class="fas fa-map-marked-alt"></i>
+                            Live Map
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#reports" class="nav-link" data-tab="reports">
+                            <i class="fas fa-chart-bar"></i>
+                            Reports
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Mobile Navigation -->
+                <div class="mobile-nav" id="mobile-nav">
+                    <ul class="mobile-nav-list">
+                        <li><a href="#dashboard" class="mobile-nav-item active" data-tab="dashboard">Dashboard</a></li>
+                        <li><a href="#train-operations" class="mobile-nav-item" data-tab="train-operations">Train Operations</a></li>
+                        <li><a href="#schedule-management" class="mobile-nav-item" data-tab="schedule-management">Schedule Management</a></li>
+                        <li><a href="#staff-management" class="mobile-nav-item" data-tab="staff-management">Staff Management</a></li>
+                        <li><a href="#live-map" class="mobile-nav-item" data-tab="live-map">Live Map</a></li>
+                        <li><a href="#reports" class="mobile-nav-item" data-tab="reports">Reports</a></li>
+                        <div class="mobile-nav-divider"></div>
+                        <li><a href="#" class="mobile-nav-item">Profile Settings</a></li>
+                        <li><a href="#" class="mobile-nav-item">Logout</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content" role="main">
+        <div class="container">
+            <!-- Dashboard Tab Content -->
+            <div id="dashboard" class="tab-content active">
+                <!-- Hero Section with Carousel -->
+                <section class="hero-section" aria-label="Metro system overview">
+                    <div class="slideshow-container">
+                        <!-- Slide 1 -->
+                        <div class="slide active">
+                            <div class="slide-content">
+                                <div class="slide-text">
+                                    <h1>Welcome to Kochi Metro Rail Management System</h1>
+                                    <p>Efficient, Safe, and Reliable Transportation Management</p>
+                                </div>
+                                <div class="slide-actions">
+                                    <a href="#operations" class="btn btn-primary" data-tab="train-operations">View Operations</a>
+                                    <a href="#live-map" class="btn btn-secondary" data-tab="live-map">Live Map</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="slide">
+                            <div class="slide-content">
+                                <div class="slide-text">
+                                    <h1>Real-Time Operations Monitoring</h1>
+                                    <p>Monitor all metro operations with advanced tracking and analytics</p>
+                                </div>
+                                <div class="slide-actions">
+                                    <a href="#operations" class="btn btn-primary" data-tab="train-operations">View Operations</a>
+                                    <a href="#live-map" class="btn btn-secondary" data-tab="live-map">Live Map</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="slide">
+                            <div class="slide-content">
+                                <div class="slide-text">
+                                    <h1>Comprehensive Staff Management</h1>
+                                    <p>Manage staff schedules, training, and performance efficiently</p>
+                                </div>
+                                <div class="slide-actions">
+                                    <a href="#operations" class="btn btn-primary" data-tab="train-operations">View Operations</a>
+                                    <a href="#live-map" class="btn btn-secondary" data-tab="live-map">Live Map</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation arrows -->
+                        <button class="slide-nav prev" onclick="carousel.previousSlide()" aria-label="Previous slide">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slide-nav next" onclick="carousel.nextSlide()" aria-label="Next slide">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+
+                        <!-- Slide indicators -->
+                        <div class="slide-indicators">
+                            <button class="dot active" onclick="carousel.currentSlideIndex(1)" aria-label="Go to slide 1"></button>
+                            <button class="dot" onclick="carousel.currentSlideIndex(2)" aria-label="Go to slide 2"></button>
+                            <button class="dot" onclick="carousel.currentSlideIndex(3)" aria-label="Go to slide 3"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Actions Section -->
+                <section class="quick-actions-section" aria-label="Quick actions">
+                    <div class="page-header">
+                        <h2>Quick Actions</h2>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="quick-actions-grid">
+                        <div class="quick-action-card" onclick="showTab('train-operations')">
+                            <div class="quick-action-icon">
+                                <i class="fas fa-subway"></i>
+                            </div>
+                            <h3>Train Operations</h3>
+                            <p>Monitor and control active trains, track schedules, and manage real-time operations</p>
+                        </div>
+                        <div class="quick-action-card" onclick="showTab('schedule-management')">
+                            <div class="quick-action-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>Schedule Management</h3>
+                            <p>View and manage train schedules, update timetables, and coordinate service planning</p>
+                        </div>
+                        <div class="quick-action-card" onclick="showTab('staff-management')">
+                            <div class="quick-action-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Staff Management</h3>
+                            <p>Manage staff assignments, track attendance, and oversee personnel operations</p>
+                        </div>
+                        <div class="quick-action-card" onclick="showTab('live-map')">
+                            <div class="quick-action-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h3>Live Tracking</h3>
+                            <p>Real-time visualization of train locations, station status, and system overview</p>
+                        </div>
+                        <div class="quick-action-card" onclick="showTab('verification')">
+                            <div class="quick-action-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Security & Verification</h3>
+                            <p>Access control, security monitoring, and verification of system integrity</p>
+                        </div>
+                        <div class="quick-action-card" onclick="showTab('reports')">
+                            <div class="quick-action-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Analytics & Reports</h3>
+                            <p>Generate comprehensive reports, analyze performance metrics, and track KPIs</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- About Section -->
+                <section class="about-section" aria-label="About Kochi Metro">
+                    <div class="about-content">
+                        <div class="about-header">
+                            <h2>About Kochi Metro Rail Management System</h2>
+                            <div class="section-divider"></div>
+                        </div>
+                        
+                        <div class="about-grid">
+                            <div class="about-text">
+                                <div class="about-intro">
+                                    The Kochi Metro Rail Management System represents a cutting-edge approach to urban transportation management, 
+                                    designed specifically for the unique needs of Kerala's commercial capital. Our comprehensive platform integrates 
+                                    advanced technology with user-centric design to deliver efficient, safe, and reliable metro rail operations.
+                                </div>
+                                
+                                <div class="about-highlights">
+                                    <div class="highlight-item">
+                                        <div class="highlight-icon">
+                                            <i class="fas fa-rocket"></i>
+                                        </div>
+                                        <div class="highlight-content">
+                                            <h4>Advanced Technology Integration</h4>
+                                            <p>State-of-the-art systems powered by real-time data analytics, IoT sensors, and AI-driven predictive maintenance ensure optimal performance and minimal downtime.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="highlight-item">
+                                        <div class="highlight-icon">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <div class="highlight-content">
+                                            <h4>Safety & Security First</h4>
+                                            <p>Comprehensive safety protocols, 24/7 monitoring systems, and emergency response capabilities ensure passenger safety and system security at all times.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="highlight-item">
+                                        <div class="highlight-icon">
+                                            <i class="fas fa-leaf"></i>
+                                        </div>
+                                        <div class="highlight-content">
+                                            <h4>Environmental Sustainability</h4>
+                                            <p>Eco-friendly operations with energy-efficient systems, reduced carbon footprint, and sustainable practices contributing to a greener Kochi.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="highlight-item">
+                                        <div class="highlight-icon">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                        <div class="highlight-content">
+                                            <h4>Citizen-Centric Service</h4>
+                                            <p>Designed with accessibility in mind, our system ensures seamless travel experience for all passengers, including those with special needs.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="about-stats">
+                                <div class="stats-card">
+                                    <div class="stats-header">
+                                        <h3>System Overview</h3>
+                                    </div>
+                                    <div class="stats-list">
+                                        <div class="stat-row">
+                                            <span class="stat-label">
+                                                <i class="fas fa-route"></i>
+                                                Total Route Length
+                                            </span>
+                                            <span class="stat-value">25.6 km</span>
+                                        </div>
+                                        <div class="stat-row">
+                                            <span class="stat-label">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                                Active Stations
+                                            </span>
+                                            <span class="stat-value">22</span>
+                                        </div>
+                                        <div class="stat-row">
+                                            <span class="stat-label">
+                                                <i class="fas fa-subway"></i>
+                                                Fleet Size
+                                            </span>
+                                            <span class="stat-value">25 Trains</span>
+                                        </div>
+                                        <div class="stat-row">
+                                            <span class="stat-label">
+                                                <i class="fas fa-users"></i>
+                                                Daily Passengers
+                                            </span>
+                                            <span class="stat-value">75,000+</span>
+                                        </div>
+                                        <div class="stat-row">
+                                            <span class="stat-label">
+                                                <i class="fas fa-clock"></i>
+                                                Service Hours
+                                            </span>
+                                            <span class="stat-value">06:00 - 22:00</span>
+                                        </div>
+                                        <div class="stat-row">
+                                            <span class="stat-label">
+                                                <i class="fas fa-tachometer-alt"></i>
+                                                Average Speed
+                                            </span>
+                                            <span class="stat-value">35 km/h</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="about-cta">
+                                        <a href="#live-map" class="btn btn-primary" data-tab="live-map">
+                                            <i class="fas fa-map-marked-alt"></i>
+                                            View Live Map
+                                        </a>
+                                        <a href="#reports" class="btn btn-secondary" data-tab="reports">
+                                            <i class="fas fa-chart-bar"></i>
+                                            View Reports
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Current Time Display -->
+                <section class="time-section" aria-label="Current time">
+                    <div class="time-display">
+                        <i class="fas fa-clock"></i>
+                        <span>Current Time: </span>
+                        <span id="current-time">Loading...</span>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Train Operations Tab Content -->
+            <div id="train-operations" class="tab-content">
+                <div class="page-header">
+                    <h1>Train Operations</h1>
+                    <p>Real-time monitoring and control of metro train operations</p>
+                </div>
+
+                <div class="operations-controls">
+                    <div class="search-filter-section">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search trains, routes, or stations..." id="train-search">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">All Trains</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="maintenance">Maintenance</button>
+                            <button class="filter-btn" data-filter="offline">Offline</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showModal('add-train-modal')">
+                        <i class="fas fa-plus"></i>
+                        Add Train
+                    </button>
+                </div>
+
+                <div class="train-list">
+                    <div class="train-item">
+                        <div class="train-info">
+                            <div class="train-id">KM-101</div>
+                            <div class="train-details">
+                                <div class="train-route">Route: Aluva ↔ Pettah</div>
+                                <div class="train-driver">Driver: Rajesh Kumar</div>
+                            </div>
+                        </div>
+                        <div class="train-status">
+                            <span class="status-badge active">Active</span>
+                            <div class="train-location">Currently at: Edappally</div>
+                        </div>
+                        <div class="train-actions">
+                            <button class="btn btn-sm btn-primary">Track</button>
+                            <button class="btn btn-sm btn-secondary">Details</button>
+                            <button class="btn btn-sm btn-warning">Maintenance</button>
+                        </div>
+                    </div>
+
+                    <div class="train-item">
+                        <div class="train-info">
+                            <div class="train-id">KM-102</div>
+                            <div class="train-details">
+                                <div class="train-route">Route: Pettah ↔ Aluva</div>
+                                <div class="train-driver">Driver: Priya Nair</div>
+                            </div>
+                        </div>
+                        <div class="train-status">
+                            <span class="status-badge maintenance">Maintenance</span>
+                            <div class="train-location">Location: Depot</div>
+                        </div>
+                        <div class="train-actions">
+                            <button class="btn btn-sm btn-primary">Track</button>
+                            <button class="btn btn-sm btn-secondary">Details</button>
+                            <button class="btn btn-sm btn-success">Resume</button>
+                        </div>
+                    </div>
+
+                    <div class="train-item">
+                        <div class="train-info">
+                            <div class="train-id">KM-103</div>
+                            <div class="train-details">
+                                <div class="train-route">Route: Aluva ↔ Pettah</div>
+                                <div class="train-driver">Driver: Mohammed Ali</div>
+                            </div>
+                        </div>
+                        <div class="train-status">
+                            <span class="status-badge active">Active</span>
+                            <div class="train-location">Currently at: Kaloor</div>
+                        </div>
+                        <div class="train-actions">
+                            <button class="btn btn-sm btn-primary">Track</button>
+                            <button class="btn btn-sm btn-secondary">Details</button>
+                            <button class="btn btn-sm btn-warning">Maintenance</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Management Tab Content -->
+            <div id="schedule-management" class="tab-content">
+                <div class="page-header">
+                    <h1>Schedule Management</h1>
+                    <p>Manage train schedules and timetables</p>
+                </div>
+
+                <div class="schedule-controls">
+                    <div class="date-selector">
+                        <label for="schedule-date">Select Date:</label>
+                        <input type="date" id="schedule-date" class="form-control">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All Routes</button>
+                        <button class="filter-btn" data-filter="blue-line">Blue Line</button>
+                        <button class="filter-btn" data-filter="green-line">Green Line</button>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add Schedule
+                    </button>
+                </div>
+
+                <div class="schedule-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Train ID</th>
+                                <th>Route</th>
+                                <th>Departure</th>
+                                <th>Arrival</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>KM-101</td>
+                                <td>Aluva → Pettah</td>
+                                <td>06:00 AM</td>
+                                <td>06:45 AM</td>
+                                <td><span class="status-badge active">On Time</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-secondary">Edit</button>
+                                    <button class="btn btn-sm btn-danger">Cancel</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>KM-102</td>
+                                <td>Pettah → Aluva</td>
+                                <td>06:15 AM</td>
+                                <td>07:00 AM</td>
+                                <td><span class="status-badge maintenance">Delayed</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-secondary">Edit</button>
+                                    <button class="btn btn-sm btn-danger">Cancel</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>KM-103</td>
+                                <td>Aluva → Pettah</td>
+                                <td>06:30 AM</td>
+                                <td>07:15 AM</td>
+                                <td><span class="status-badge active">On Time</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-secondary">Edit</button>
+                                    <button class="btn btn-sm btn-danger">Cancel</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Staff Management Tab Content -->
+            <div id="staff-management" class="tab-content">
+                <div class="page-header">
+                    <h1>Staff Management</h1>
+                    <p>Manage staff assignments and personnel</p>
+                </div>
+
+                <div class="operations-controls">
+                    <div class="search-filter-section">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search staff by name, ID, or department..." id="staff-search">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">All Staff</button>
+                            <button class="filter-btn" data-filter="drivers">Drivers</button>
+                            <button class="filter-btn" data-filter="maintenance">Maintenance</button>
+                            <button class="filter-btn" data-filter="security">Security</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showModal('add-staff-modal')">
+                        <i class="fas fa-user-plus"></i>
+                        Add Staff
+                    </button>
+                </div>
+
+                <div class="staff-grid">
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="staff-info">
+                            <h3>Rajesh Kumar</h3>
+                            <span class="staff-role">Train Driver</span>
+                            <span class="staff-id">ID: EMP001</span>
+                        </div>
+                        <div class="staff-status">
+                            <span class="status-badge active">On Duty</span>
+                        </div>
+                        <div class="staff-actions">
+                            <button class="btn btn-sm btn-primary">View Profile</button>
+                            <button class="btn btn-sm btn-secondary">Schedule</button>
+                        </div>
+                    </div>
+
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="staff-info">
+                            <h3>Priya Nair</h3>
+                            <span class="staff-role">Train Driver</span>
+                            <span class="staff-id">ID: EMP002</span>
+                        </div>
+                        <div class="staff-status">
+                            <span class="status-badge offline">Off Duty</span>
+                        </div>
+                        <div class="staff-actions">
+                            <button class="btn btn-sm btn-primary">View Profile</button>
+                            <button class="btn btn-sm btn-secondary">Schedule</button>
+                        </div>
+                    </div>
+
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="staff-info">
+                            <h3>Mohammed Ali</h3>
+                            <span class="staff-role">Maintenance Engineer</span>
+                            <span class="staff-id">ID: EMP003</span>
+                        </div>
+                        <div class="staff-status">
+                            <span class="status-badge active">On Duty</span>
+                        </div>
+                        <div class="staff-actions">
+                            <button class="btn btn-sm btn-primary">View Profile</button>
+                            <button class="btn btn-sm btn-secondary">Schedule</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verification Tab Content -->
+            <div id="verification" class="tab-content">
+                <div class="page-header">
+                    <h1>Security & Verification</h1>
+                    <p>System security monitoring and access verification</p>
+                </div>
+
+                <div class="verification-list">
+                    <div class="verification-item">
+                        <div class="verification-info">
+                            <h3>System Access Verification</h3>
+                            <p>Regular verification of system access permissions and user authentication</p>
+                            <span class="verification-time">Last verified: 2 hours ago</span>
+                        </div>
+                        <div class="verification-actions">
+                            <button class="btn btn-sm btn-success">Verified</button>
+                            <button class="btn btn-sm btn-secondary">Details</button>
+                        </div>
+                    </div>
+
+                    <div class="verification-item">
+                        <div class="verification-info">
+                            <h3>Security Camera System</h3>
+                            <p>Monitoring and verification of all security cameras across stations</p>
+                            <span class="verification-time">Last verified: 30 minutes ago</span>
+                        </div>
+                        <div class="verification-actions">
+                            <button class="btn btn-sm btn-success">Verified</button>
+                            <button class="btn btn-sm btn-secondary">Details</button>
+                        </div>
+                    </div>
+
+                    <div class="verification-item">
+                        <div class="verification-info">
+                            <h3>Emergency Systems Check</h3>
+                            <p>Verification of emergency communication and safety systems</p>
+                            <span class="verification-time">Last verified: 1 hour ago</span>
+                        </div>
+                        <div class="verification-actions">
+                            <button class="btn btn-sm btn-warning">Pending</button>
+                            <button class="btn btn-sm btn-secondary">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Map Tab Content -->
+            <div id="live-map" class="tab-content">
+                <div class="page-header">
+                    <h1>Live Map</h1>
+                    <p>Real-time visualization of metro system</p>
+                </div>
+
+                <div class="map-container">
+                    <div class="metro-map">
+                        <div class="metro-line"></div>
+                        
+                        <!-- Stations -->
+                        <div class="station" style="left: 10%;" onclick="selectStation('Aluva')">
+                            <div class="station-marker"></div>
+                            <span class="station-name">Aluva</span>
+                        </div>
+                        
+                        <div class="station" style="left: 25%;" onclick="selectStation('Pulinchodu')">
+                            <div class="station-marker"></div>
+                            <span class="station-name">Pulinchodu</span>
+                        </div>
+                        
+                        <div class="station" style="left: 40%;" onclick="selectStation('Edappally')">
+                            <div class="station-marker"></div>
+                            <span class="station-name">Edappally</span>
+                        </div>
+                        
+                        <div class="station" style="left: 55%;" onclick="selectStation('Kaloor')">
+                            <div class="station-marker"></div>
+                            <span class="station-name">Kaloor</span>
+                        </div>
+                        
+                        <div class="station" style="left: 70%;" onclick="selectStation('Ernakulam South')">
+                            <div class="station-marker"></div>
+                            <span class="station-name">Ernakulam South</span>
+                        </div>
+                        
+                        <div class="station" style="left: 85%;" onclick="selectStation('Pettah')">
+                            <div class="station-marker"></div>
+                            <span class="station-name">Pettah</span>
+                        </div>
+
+                        <!-- Trains -->
+                        <div class="train" style="left: 30%;" title="Train KM-101">
+                            <i class="fas fa-subway"></i>
+                        </div>
+                        
+                        <div class="train" style="left: 60%;" title="Train KM-103">
+                            <i class="fas fa-subway"></i>
+                        </div>
+                    </div>
+
+                    <div class="station-details">
+                        <div class="no-selection" id="no-station-selected">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>Select a station to view details</p>
+                        </div>
+                        
+                        <div class="station-info" id="station-info" style="display: none;">
+                            <h3 id="station-name">Station Name</h3>
+                            <div class="station-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Status</span>
+                                    <span class="stat-value" id="station-status">Operational</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Passengers Today</span>
+                                    <span class="stat-value" id="station-passengers">2,450</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Next Train</span>
+                                    <span class="stat-value" id="next-train">3 minutes</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Platform Status</span>
+                                    <span class="stat-value" id="platform-status">Clear</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab Content -->
+            <div id="reports" class="tab-content">
+                <div class="page-header">
+                    <h1>Reports & Analytics</h1>
+                    <p>Comprehensive system reports and performance analytics</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Daily Passengers</h3>
+                            <span class="stat-number">75,234</span>
+                            <span class="stat-change positive">+5.2% from yesterday</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>On-Time Performance</h3>
+                            <span class="stat-number">94.8%</span>
+                            <span class="stat-change positive">+1.2% from last week</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-subway"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Active Trains</h3>
+                            <span class="stat-number">18/25</span>
+                            <span class="stat-change neutral">Normal operations</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>System Alerts</h3>
+                            <span class="stat-number">3</span>
+                            <span class="stat-change negative">2 new alerts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Performance Report</h3>
+                        <p>Daily, weekly, and monthly performance metrics and trends</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Passenger Analytics</h3>
+                        <p>Passenger flow analysis, peak hours, and station utilization</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Maintenance Report</h3>
+                        <p>Equipment status, maintenance schedules, and repair history</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Security Report</h3>
+                        <p>Security incidents, access logs, and safety compliance</p>
+                        <button class="btn btn-primary">Generate Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kochi Metro Rail Limited</h3>
+                    <p>Committed to providing safe, efficient, and sustainable urban transportation solutions for the people of Kochi and Kerala.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#train-operations">Train Operations</a></li>
+                        <li><a href="#schedule-management">Schedules</a></li>
+                        <li><a href="#live-map">Live Map</a></li>
+                        <li><a href="#reports">Reports</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Technical Support</a></li>
+                        <li><a href="#">System Status</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-phone"></i> Emergency: 1800-425-1155</p>
+                    <p><i class="fas fa-envelope"></i> support@kochimetro.org</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Kochi Metro Rail Limited<br>
+                    Metro Bhavan, Palarivattom<br>
+                    Kochi - 682025, Kerala</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Kochi Metro Rail Limited. All rights reserved.</p>
+                    <p class="browser-compatibility">Best viewed in Chrome, Firefox, Safari, and Edge browsers</p>
+                </div>
+                <div class="footer-branding">
+                    <p>Government of Kerala Initiative</p>
+                    <p>Designed for accessibility and performance</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
